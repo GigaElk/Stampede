@@ -105,7 +105,7 @@ pub async fn connect(
     }
     let mut request = url.as_str().into_client_request()?;
     for h in &c.headers {
-        let (name, value) = h.split_once(':').unwrap();
+        let (name, value) = h.split_once(':').context("headers must be KEY:VALUE")?;
         request.headers_mut().insert(
             reqwest::header::HeaderName::from_bytes(name.trim().as_bytes())?,
             reqwest::header::HeaderValue::from_str(value.trim())?,

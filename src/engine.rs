@@ -22,7 +22,7 @@ use tokio::{
 fn client(c: &Config) -> Result<reqwest::Client> {
     let mut headers = reqwest::header::HeaderMap::new();
     for header in &c.headers {
-        let (name, value) = header.split_once(':').unwrap();
+        let (name, value) = header.split_once(':').context("headers must be KEY:VALUE")?;
         headers.append(
             reqwest::header::HeaderName::from_bytes(name.trim().as_bytes())?,
             reqwest::header::HeaderValue::from_str(value.trim())?,
@@ -197,7 +197,7 @@ async fn worker(
                 }
                 let now = Instant::now();
                 *next = now + rate_interval(&c, &controls, start, burst_at);
-                now
+                *next
             } else {
                 let slot = next_user.max(Instant::now());
                 next_user = slot + rate_interval(&c, &controls, start, burst_at);
