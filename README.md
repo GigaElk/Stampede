@@ -1,4 +1,6 @@
-# Stampede
+<p align="center">
+  <img src="docs/assets/stampede-header.webp" alt="Stampede" width="600" />
+</p>
 
 Stampede is a Rust CLI for generating HTTP, WebSocket and Socket.IO load. Use it only against systems you are authorized to test.
 
